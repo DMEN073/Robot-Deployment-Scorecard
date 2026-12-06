@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-10-04",
+  "asOf": "2026-12-06",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -41,11 +41,19 @@
         {
           "text": "TaF-VLA aligns tactile signals with a 6-axis force/torque reading inside π0.5; 22% higher average success on seven force-critical tasks.",
           "source": "https://arxiv.org/html/2601.20321v1"
+        },
+        {
+          "text": "SageVLA-D0 adds a 40 Hz force/torque-conditioned System 0 under a 10 Hz VLA on a Flexiv Rizon 4s arm with dexterous hands; 85.7% mean on seven contact-rich settings (15 trials each, 150 demos per task) against 53.3% for π0.5 and 43.8% for the same model without force. Wrist 6-axis F/T, no tactile; runs on an RTX 5090, not edge hardware. Preprint, not peer reviewed.",
+          "source": "https://arxiv.org/pdf/2612.02556"
+        },
+        {
+          "text": "Tacmi adds a tactile-memory verifier (PapillArray, three-axis normal and shear force) to a π0.5-LoRA policy for peg insertion on a UR5e; with 64 demos, success rises on every shape against the same policy without the verifier, including unseen pegs (triangle 59.4%→87.5%, star 18.8%→75.0%), 32 trials per shape. Runs at 15 Hz on an RTX 4090. Preprint, not peer reviewed.",
+          "source": "https://arxiv.org/html/2612.05625v1"
         }
       ],
       "gaps": [
         "Each paper covers 4–7 tasks on a single arm",
-        "No on-device control rate reported",
+        "No on-device control rate reported; force loops of 15–40 Hz shown only on desktop GPUs (RTX 4090, RTX 5090)",
         "No measure of acting before the visual cue",
         "Threads, latches and snap-fits not covered; simulators cannot model them"
       ],
@@ -559,6 +567,18 @@
     "Learning-from-failure data loop tooling"
   ],
   "changelog": [
+    {
+      "date": "2026-12-06",
+      "change": "Force: added SageVLA-D0 (arXiv 2612.02556), a paired force vs no-force ablation on the same seven tasks (85.7% vs 43.8%) with a 40 Hz force loop on a desktop GPU."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Force: added Tacmi (arXiv 2612.05625), tactile verification of a π0.5 policy that lifts peg-insertion success on unseen shapes with 64 demos and a paired baseline."
+    },
+    {
+      "date": "2026-12-06",
+      "change": "Force: reworded the on-device rate gap to note that 15–40 Hz force loops are now reported, but only on desktop GPUs. Maturity unchanged: still single-arm, few tasks, no edge rate."
+    },
     {
       "date": "2026-10-04",
       "change": "Scorecard created from paper reviews (GPT-6 Astra, Devol-ONE) and a search of 2025–2026 work per area."
