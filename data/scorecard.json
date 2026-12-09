@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-10-04",
+  "asOf": "2026-12-09",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -556,12 +556,17 @@
   "notYet": [
     "Long-running operation (hours of uptime, failures per hour) until subtasks complete reliably",
     "Simulation evaluation that predicts real results; rigid mechanical contact fidelity is not there yet",
-    "Learning-from-failure data loop tooling"
+    "Learning-from-failure data loop tooling",
+    "Deformable-object simulation (cloth, soft bodies) as a training or evaluation tool: NeDO (NVIDIA and Dalian University of Technology, author-hosted preprint, https://zhoujingyu.com/nedo.pdf) is a 113,574-parameter learned solver, trained in 98 minutes on one RTX 4090; reports 0.37 ms per iteration against 2.43 ms for VBD and 134 FPS on a simulated Franka garment-folding scene. Simulation only: no real hardware, no force or torque results, and the Franka folding is a single qualitative figure. Revisit when it is validated against real cloth or soft packaging with a gripper and force readings."
   ],
   "changelog": [
     {
       "date": "2026-10-04",
       "change": "Scorecard created from paper reviews (GPT-6 Astra, Devol-ONE) and a search of 2025–2026 work per area."
+    },
+    {
+      "date": "2026-12-09",
+      "change": "Added NeDO (Neural Deformable Optimizer) under Not yet, read from the paper PDF. No area maturity changed: the only manipulation result is one simulated Franka folding figure, with no real-hardware or force evidence."
     }
   ]
 }
