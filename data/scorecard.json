@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-10-04",
+  "asOf": "2026-12-13",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -157,6 +157,10 @@
         {
           "text": "Jetson-PI runs π0.5 with asynchronous inference at 7.59 Hz control frequency and 131.8 ms reaction time on Thor.",
           "source": "https://arxiv.org/html/2607.12659v3"
+        },
+        {
+          "text": "Fully On-Board runs a 2B Gemma-4 navigation VLA on a Boston Dynamics Spot at about 3.8 Hz on Jetson AGX Thor (261 ms per tick) and 2.5 Hz on AGX Orin (398 ms); the autoregressive path takes 962 ms on Thor. Every run reached its goal (5 per backend on two car-park courses, 3/3 on a 41 m off-grid course). Navigation, not manipulation; arXiv preprint, not peer reviewed.",
+          "source": "https://arxiv.org/pdf/2612.12066"
         }
       ],
       "gaps": [
@@ -222,12 +226,17 @@
         {
           "text": "HEAD on Unitree G1: navigation hands over to reaching on a fixed trigger (target in view and in range); 71% overall, 50% in a kitchen.",
           "source": "https://arxiv.org/html/2508.03068v2"
+        },
+        {
+          "text": "Humanoid World on a real Unitree G1: on a long-horizon pedal-bin task, GR00T N1.7, Ψ0 and ACT all failed zero-shot and with 10 real demos alone; failures came from heading drift while walking, missed grasps and missed pedal presses after off-position stops. Sim pretraining plus the same 10 real demos reached 40% (GR00T N1.7) and 20% (Ψ0). Benchmark paper, arXiv preprint, not peer reviewed.",
+          "source": "https://arxiv.org/html/2612.11498"
         }
       ],
       "gaps": [
         "When to start a motion is still a hand-set rule",
         "No work on moving closer to read a sign or label",
-        "Success drops sharply in cluttered or narrow spaces"
+        "Success drops sharply in cluttered or narrow spaces",
+        "Stopping off the manipulation pose after walking is a named failure cause in long-horizon humanoid tasks, with no learned correction"
       ],
       "metrics": [
         {
@@ -559,6 +568,14 @@
     "Learning-from-failure data loop tooling"
   ],
   "changelog": [
+    {
+      "date": "2026-12-13",
+      "change": "Edge inference: added Fully On-Board (2B navigation VLA at 3.8 Hz on Jetson Thor, 2.5 Hz on Orin). Maturity unchanged: an on-device rate far below 50 Hz, and navigation rather than manipulation."
+    },
+    {
+      "date": "2026-12-13",
+      "change": "Workspace awareness: added Humanoid World real-G1 result (off-position stops and heading drift break a long-horizon task; 40% with sim pretraining plus 10 real demos) and a matching gap. Maturity unchanged: no method fixes the stop position."
+    },
     {
       "date": "2026-10-04",
       "change": "Scorecard created from paper reviews (GPT-6 Astra, Devol-ONE) and a search of 2025–2026 work per area."
