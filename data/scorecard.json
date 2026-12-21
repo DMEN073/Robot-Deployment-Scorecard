@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-12-13",
+  "asOf": "2026-12-20",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -53,6 +53,14 @@
         {
           "text": "Tacmi adds a tactile-memory verifier (PapillArray, three-axis normal and shear force) to a π0.5-LoRA policy for peg insertion on a UR5e; with 64 demos, success rises on every shape against the same policy without the verifier, including unseen pegs (triangle 59.4%→87.5%, star 18.8%→75.0%), 32 trials per shape. Runs at 15 Hz on an RTX 4090. Preprint, not peer reviewed.",
           "source": "https://arxiv.org/html/2612.05625v1"
+        },
+        {
+          "text": "TouchCompass (Touch in the Loop) on an xArm 7 with two Xense fingertip tactile sensors plus a wrist 6-axis F/T sensor: 79.75% average over 8 real tasks (20 trials each) against 41.25% for π0.5 and 50.75% for the best tactile baseline; unseen-object gear assembly 75% vs 30%. Uses 4,000–8,000 demos across 20 tasks, and the world model generates each 1.2 s chunk in about 1.0 s on an A100, not on the robot. Force is not split into normal, shear and torsion.",
+          "source": "https://arxiv.org/pdf/2612.13532"
+        },
+        {
+          "text": "ExTra adds a small residual driven by external joint torque estimated from motor effort, with no force sensor: π0.5 rises from 40% to 85% on four real contact-rich tasks (insertion, pressing) on a compliant arm. Abstract only read; demo count, trials and control rate not stated.",
+          "source": "https://arxiv.org/abs/2612.24864"
         }
       ],
       "gaps": [
@@ -60,7 +68,8 @@
         "No on-device control rate reported for a force-aware VLA; only a non-VLA slip classifier and controller (104 Hz, Orin Nano)",
         "No measure of acting before the visual cue",
         "Threads, latches and snap-fits not covered; simulators cannot model them",
-        "No on-device control rate reported; force loops of 15–40 Hz shown only on desktop GPUs (RTX 4090, RTX 5090)"
+        "No on-device control rate reported; force loops of 15–40 Hz shown only on desktop GPUs (RTX 4090, RTX 5090)",
+        "Strongest tactile results need thousands of demos and off-board GPUs; demo-budget curves still missing"
       ],
       "metrics": [
         {
@@ -194,6 +203,10 @@
         {
           "text": "Fully On-Board runs a 2B Gemma-4 navigation VLA on a Boston Dynamics Spot at about 3.8 Hz on Jetson AGX Thor (261 ms per tick) and 2.5 Hz on AGX Orin (398 ms); the autoregressive path takes 962 ms on Thor. Every run reached its goal (5 per backend on two car-park courses, 3/3 on a 41 m off-grid course). Navigation, not manipulation; arXiv preprint, not peer reviewed.",
           "source": "https://arxiv.org/pdf/2612.12066"
+        },
+        {
+          "text": "Preregistered study on Jetson AGX Thor (120 W) with an SO101 arm: fine-tuned π0.5 (45 demos, 6 flow steps) has 0.38 s median and 0.42 s max inference latency against a 20 Hz control period; asynchronous execution cut energy by 144 J per attempt versus blocking (paired, 246 blocks) at equal completions (204 each, about 83%).",
+          "source": "https://arxiv.org/html/2612.12567"
         }
       ],
       "gaps": [
@@ -610,6 +623,22 @@
     "OpenNN as an alternative training/inference library (reviewed, not adopted). Self-reported by its developer (November 2026): 1.06-3.79x PyTorch and 1.01-5.81x TensorFlow throughput across 14 tests on Dense (1.08M params), LSTM (74K), ResNet-50 and Transformer (74.9M) models. No GPU/CPU model or library versions stated, no Jetson or VLA test. https://www.opennn.net/benchmarks/"
   ],
   "changelog": [
+    {
+      "date": "2026-12-20",
+      "change": "Force: added TouchCompass (arXiv 2612.13532), tactile plus wrist F/T on real hardware with paired baselines on 8 tasks and unseen objects (79.75% vs 41.25% for π0.5). Maturity unchanged: thousands of demos, off-board A100, single arm, no directional force split."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Force: added ExTra (arXiv 2612.24864), sensorless joint-torque residual lifting π0.5 from 40% to 85% on four real tasks. Read from the abstract only; full paper could not be opened this run."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Force: new gap on demo budget and off-board compute for the strongest tactile results."
+    },
+    {
+      "date": "2026-12-20",
+      "change": "Edge inference: added a preregistered Jetson Thor study (arXiv 2612.12567) measuring π0.5 at 0.38 s median latency with 45 demos and paired async vs blocking energy. Maturity unchanged (Early): reaction is about 2.6 Hz, far below 50 Hz."
+    },
     {
       "date": "2026-12-13",
       "change": "Edge inference: added Fully On-Board (2B navigation VLA at 3.8 Hz on Jetson Thor, 2.5 Hz on Orin). Maturity unchanged: an on-device rate far below 50 Hz, and navigation rather than manipulation."
