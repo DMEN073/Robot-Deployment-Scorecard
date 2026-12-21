@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-11-08",
+  "asOf": "2026-11-15",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -177,13 +177,18 @@
         {
           "text": "Community benchmark (ZETIC) on Jetson AGX Thor, BF16 batch 1: π0.5 254 ms eager / 132 ms torch.compile at 11.9–12.4 GB and 68–87 W; SmolVLA 50 ms compiled (6.76 GB, 67 W); GR00T N1.7 109 ms eager. π0.5 on AGX Orin 394–949 ms. An NVIDIA reply cites 49 ms for π0.5 with TensorRT FP8+NVFP4. Not robot-validated.",
           "source": "https://forums.developer.nvidia.com/t/vla-models-0-5-gr00t-smolvla-measured-on-jetson-agx-thor-agx-orin-and-orin-nano-latency-energy-memory-per-policy-call/387191"
+        },
+        {
+          "text": "GR00T 2 Turbo (NVIDIA whitepaper, Nov 2026, not peer reviewed): 124 ms per prediction on the Unitree G1 onboard Jetson AGX Thor (120 W mode, TensorRT with FP8 on selected layers) against 38 ms on an RTX 5090. It predicts 1.6 s whole-body chunks about once per second while a separate SONIC controller decodes at 50 Hz on a Jetson Orin NX; popcorn serving ran fully onboard in 48 of 48 trials.",
+          "source": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf"
         }
       ],
       "gaps": [
         "No VLA shown reacting at 50 Hz on Thor",
         "Action chunking can play actions at 50 Hz while the model only sees new force data at 10–20 Hz",
         "Papers rarely report latency on the deployment device",
-        "Thor latency for the same model varies up to about 8× with runtime and precision (π0.5: 405 ms, 254 ms, 132 ms, 44–49 ms across reports), so papers must state runtime, precision and power mode"
+        "Thor latency for the same model varies up to about 8× with runtime and precision (π0.5: 405 ms, 254 ms, 132 ms, 44–49 ms across reports), so papers must state runtime, precision and power mode",
+        "GR00T 2, the only onboard Thor humanoid result here, reaches 50 Hz only in a separate low-level controller; the VLA itself sees new images about once per second"
       ],
       "metrics": [
         {
@@ -585,6 +590,14 @@
     "Learning-from-failure data loop tooling"
   ],
   "changelog": [
+    {
+      "date": "2026-11-15",
+      "change": "Edge inference: new gap noting that GR00T 2 reaches 50 Hz only through a hierarchical low-level controller, not through the VLA reacting to new sensor data."
+    },
+    {
+      "date": "2026-11-15",
+      "change": "Edge inference: added GR00T 2 Turbo evidence (124 ms per prediction on onboard Jetson AGX Thor, about 1 Hz replanning, 50 Hz from a separate SONIC controller, 48/48 onboard popcorn-serving trials). NVIDIA whitepaper, not peer reviewed. Maturity unchanged (Early): no reaction near 50 Hz from the model itself."
+    },
     {
       "date": "2026-11-01",
       "change": "Edge inference: added VLA-HWBench (arXiv 2610.34717v2, 27 Oct) Thor latencies for 19 VLA configurations; none reaches a 20 ms call (50 Hz). Maturity unchanged at Early: no robot runs."
