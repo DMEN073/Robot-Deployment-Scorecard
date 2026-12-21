@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -61,6 +61,10 @@
         {
           "text": "ExTra adds a small residual driven by external joint torque estimated from motor effort, with no force sensor: π0.5 rises from 40% to 85% on four real contact-rich tasks (insertion, pressing) on a compliant arm. Abstract only read; demo count, trials and control rate not stated.",
           "source": "https://arxiv.org/abs/2612.24864"
+        },
+        {
+          "text": "FIRe adds a force-aware residual RL policy on a frozen GR00T N1.5 action head; residual sees wrist force-sensor reading and reference force, trained in Isaac Lab, zero-shot to a real Franka FR3; 30 real trials per task: Peg Insert 96.7% vs 23.3% VLA alone, Gear Mesh 100% vs 10.0%, Nut Thread 33.3% vs 3.3%. Residual and VLA both run at 15 Hz with a 1 kHz impedance controller; removing force input or force reward lowers Peg Insert success; residual carries to π0.5 and OpenVLA without retraining. Accepted to RA-L; figures from the authors' repository README, not independently checked.",
+          "source": "https://github.com/RCILab/FIRe"
         }
       ],
       "gaps": [
@@ -69,7 +73,8 @@
         "No measure of acting before the visual cue",
         "Threads, latches and snap-fits not covered; simulators cannot model them",
         "No on-device control rate reported; force loops of 15–40 Hz shown only on desktop GPUs (RTX 4090, RTX 5090)",
-        "Strongest tactile results need thousands of demos and off-board GPUs; demo-budget curves still missing"
+        "Strongest tactile results need thousands of demos and off-board GPUs; demo-budget curves still missing",
+        "FIRe uses a wrist force-torque sensor, not fingertip tactile split into normal, shear and torsion; 15 Hz policy rate against the 50 Hz target; threaded nut task stays at 33.3%, and its simulated force is trusted only at a coarse 5–10 N reference threshold"
       ],
       "metrics": [
         {
@@ -623,6 +628,10 @@
     "OpenNN as an alternative training/inference library (reviewed, not adopted). Self-reported by its developer (November 2026): 1.06-3.79x PyTorch and 1.01-5.81x TensorFlow throughput across 14 tests on Dense (1.08M params), LSTM (74K), ResNet-50 and Transformer (74.9M) models. No GPU/CPU model or library versions stated, no Jetson or VLA test. https://www.opennn.net/benchmarks/"
   ],
   "changelog": [
+    {
+      "date": "2026-12-21",
+      "change": "Added FIRe (force-informed residual RL on a frozen VLA) as evidence under Force-aware manipulation, with its gaps against the owner's targets. Maturity unchanged: wrist-force residual on one arm in assembly tasks, not tactile or restocking."
+    },
     {
       "date": "2026-12-20",
       "change": "Force: added TouchCompass (arXiv 2612.13532), tactile plus wrist F/T on real hardware with paired baselines on 8 tasks and unseen objects (79.75% vs 41.25% for π0.5). Maturity unchanged: thousands of demos, off-board A100, single arm, no directional force split."
