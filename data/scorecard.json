@@ -190,6 +190,10 @@
         {
           "text": "GR00T 2 Turbo (NVIDIA whitepaper, Nov 2026, not peer reviewed): 124 ms per prediction on the Unitree G1 onboard Jetson AGX Thor (120 W mode, TensorRT with FP8 on selected layers) against 38 ms on an RTX 5090. It predicts 1.6 s whole-body chunks about once per second while a separate SONIC controller decodes at 50 Hz on a Jetson Orin NX; popcorn serving ran fully onboard in 48 of 48 trials.",
           "source": "https://research.nvidia.com/labs/gear/gr00t-2/assets/gr00t2_whitepaper.pdf"
+        },
+        {
+          "text": "Fully On-Board runs a 2B Gemma-4 navigation VLA on a Boston Dynamics Spot at about 3.8 Hz on Jetson AGX Thor (261 ms per tick) and 2.5 Hz on AGX Orin (398 ms); the autoregressive path takes 962 ms on Thor. Every run reached its goal (5 per backend on two car-park courses, 3/3 on a 41 m off-grid course). Navigation, not manipulation; arXiv preprint, not peer reviewed.",
+          "source": "https://arxiv.org/pdf/2612.12066"
         }
       ],
       "gaps": [
@@ -261,13 +265,18 @@
         {
           "text": "HuG on Unitree G1 (CoRL 2026, preprint): active head picks a viewpoint to resolve occlusion, then squat, bend and lean repositioning for a whole-body grasp; trained in simulation with zero real demos. 87.5% on a shelf task (40 trials, 10 YCB objects, 85% on unseen ones) against 52.5% for the best baseline and 32.5% for ACT on the same setup; 84–85% over 150 trials at 5 table heights. No stepping, and inference runs off-board on an RTX 5090.",
           "source": "https://arxiv.org/pdf/2611.01659"
+        },
+        {
+          "text": "Humanoid World on a real Unitree G1: on a long-horizon pedal-bin task, GR00T N1.7, Ψ0 and ACT all failed zero-shot and with 10 real demos alone; failures came from heading drift while walking, missed grasps and missed pedal presses after off-position stops. Sim pretraining plus the same 10 real demos reached 40% (GR00T N1.7) and 20% (Ψ0). Benchmark paper, arXiv preprint, not peer reviewed.",
+          "source": "https://arxiv.org/html/2612.11498"
         }
       ],
       "gaps": [
         "When to start a motion is still a hand-set rule",
         "No work on moving closer to read a sign or label",
         "Success drops sharply in cluttered or narrow spaces",
-        "Repositioning without stepping only: HuG adjusts posture (squat, lean) but the base does not move, and its viewpoint search takes about 8 s"
+        "Repositioning without stepping only: HuG adjusts posture (squat, lean) but the base does not move, and its viewpoint search takes about 8 s",
+        "Stopping off the manipulation pose after walking is a named failure cause in long-horizon humanoid tasks, with no learned correction"
       ],
       "metrics": [
         {
@@ -601,6 +610,14 @@
     "OpenNN as an alternative training/inference library (reviewed, not adopted). Self-reported by its developer (November 2026): 1.06-3.79x PyTorch and 1.01-5.81x TensorFlow throughput across 14 tests on Dense (1.08M params), LSTM (74K), ResNet-50 and Transformer (74.9M) models. No GPU/CPU model or library versions stated, no Jetson or VLA test. https://www.opennn.net/benchmarks/"
   ],
   "changelog": [
+    {
+      "date": "2026-12-13",
+      "change": "Edge inference: added Fully On-Board (2B navigation VLA at 3.8 Hz on Jetson Thor, 2.5 Hz on Orin). Maturity unchanged: an on-device rate far below 50 Hz, and navigation rather than manipulation."
+    },
+    {
+      "date": "2026-12-13",
+      "change": "Workspace awareness: added Humanoid World real-G1 result (off-position stops and heading drift break a long-horizon task; 40% with sim pretraining plus 10 real demos) and a matching gap. Maturity unchanged: no method fixes the stop position."
+    },
     {
       "date": "2026-12-13",
       "change": "Added OpenNN benchmarks (https://www.opennn.net/benchmarks/) under Not yet: vendor-reported, hardware unstated, no Jetson or robot-policy test. No maturity changes."
