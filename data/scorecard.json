@@ -1,6 +1,6 @@
 {
   "title": "Robot Deployment Scorecard",
-  "asOf": "2026-12-21",
+  "asOf": "2026-12-27",
   "intro": "What a humanoid stack needs from research before it can be deployed, how far published work has got, and the measures that decide when each piece is good enough. Every metric is measured on the deployment hardware, on a named subtask, with the data budget stated.",
   "scales": {
     "maturity": [
@@ -65,6 +65,10 @@
         {
           "text": "FIRe adds a force-aware residual RL policy on a frozen GR00T N1.5 action head; residual sees wrist force-sensor reading and reference force, trained in Isaac Lab, zero-shot to a real Franka FR3; 30 real trials per task: Peg Insert 96.7% vs 23.3% VLA alone, Gear Mesh 100% vs 10.0%, Nut Thread 33.3% vs 3.3%. Residual and VLA both run at 15 Hz with a 1 kHz impedance controller; removing force input or force reward lowers Peg Insert success; residual carries to π0.5 and OpenVLA without retraining. Accepted to RA-L; figures from the authors' repository README, not independently checked.",
           "source": "https://github.com/RCILab/FIRe"
+        },
+        {
+          "text": "CAFT encodes calibrated three-axis force (normal and shear) from visuotactile sensors and scalar normal force from piezoresistive arrays as tokens with each sensing site's 3D position over time; added to an FTP-1 policy, aggregate success on three real-world tasks rises from 38.33% to 53.33% against the same policy without CAFT (95.33% vs 66.67% on the UniVTAC simulation benchmark). Abstract only read; robot, trial counts, demo count and control rate not stated. Preprint, not peer reviewed.",
+          "source": "https://arxiv.org/abs/2612.36765"
         }
       ],
       "gaps": [
@@ -628,6 +632,10 @@
     "OpenNN as an alternative training/inference library (reviewed, not adopted). Self-reported by its developer (November 2026): 1.06-3.79x PyTorch and 1.01-5.81x TensorFlow throughput across 14 tests on Dense (1.08M params), LSTM (74K), ResNet-50 and Transformer (74.9M) models. No GPU/CPU model or library versions stated, no Jetson or VLA test. https://www.opennn.net/benchmarks/"
   ],
   "changelog": [
+    {
+      "date": "2026-12-27",
+      "change": "Force: added CAFT (arXiv 2612.36765), a tactile encoder that feeds three-axis normal and shear force to a policy and lifts real-world success from 38.33% to 53.33% against the same policy without it on three tasks. Read from the abstract only. Maturity unchanged: modest real gain, no torsion, and no on-device rate, demo count or unseen-object test reported."
+    },
     {
       "date": "2026-12-21",
       "change": "Added FIRe (force-informed residual RL on a frozen VLA) as evidence under Force-aware manipulation, with its gaps against the owner's targets. Maturity unchanged: wrist-force residual on one arm in assembly tasks, not tactile or restocking."
